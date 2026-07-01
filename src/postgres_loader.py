@@ -75,11 +75,11 @@ def load_dataframe_to_postgresql_as_text(
     df: pd.DataFrame,
     engine: Engine,
     params: dict,
+    target_schema: str,
 ) -> None:
     """
     Carga el DataFrame en PostgreSQL forzando todas las columnas como TEXT.
     """
-    target_schema = params["target"]["schema"]
     target_table = params["target"]["table"]
     if_exists = params["target"]["if_exists"]
     include_index = params["load"]["include_index"]
@@ -110,11 +110,11 @@ def verify_postgresql_loaded_table(
     df: pd.DataFrame,
     engine: Engine,
     params: dict,
+    target_schema: str,
 ) -> None:
     """
     Verifica que la tabla exista, cuenta filas y muestra tipos de columnas.
     """
-    target_schema = params["target"]["schema"]
     target_table = params["target"]["table"]
 
     with engine.connect() as conn:
@@ -163,6 +163,7 @@ def verify_postgresql_loaded_table(
 def preview_loaded_data_from_postgresql(
     engine: Engine,
     params: dict,
+    target_schema: str,
     limit: int = 10,
 ) -> pd.DataFrame:
     """
@@ -171,7 +172,6 @@ def preview_loaded_data_from_postgresql(
     Returns:
         df_preview: muestra consultada desde PostgreSQL.
     """
-    target_schema = params["target"]["schema"]
     target_table = params["target"]["table"]
 
     query = text(f'''

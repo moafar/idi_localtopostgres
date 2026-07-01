@@ -2,8 +2,10 @@ flow:
   name: demanda
 
 source:
+  type: excel
+
   # Ajustar a la ubicación real del archivo que se cargará.
-  excel_path: /home/rom/excel_to_postgresql/data/input/_EXTRACCIO_demanda_detallada (maig).xlsx
+  path: /home/rom/excel_to_postgresql/data/input/_EXTRACCIO_demanda_detallada (maig).xlsx
 
   sheet_name: Demanda
 
@@ -38,7 +40,6 @@ source:
     - "Pacient (NHC)"
 
 target:
-  schema: raw
   table: demanda
   if_exists: append
 

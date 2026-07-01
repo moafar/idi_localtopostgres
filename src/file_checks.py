@@ -45,8 +45,8 @@ def check_local_configuration_and_required_files(
         )
 
     required_params = [
-        ("source", "source_path"),
-        ("target", "schema"),
+        ("source", "type"),
+        ("source", "path"),
         ("target", "table"),
         ("target", "if_exists"),
         ("load", "include_index"),
@@ -64,7 +64,7 @@ def check_local_configuration_and_required_files(
             + "\n".join(missing_params)
         )
 
-    source_path = Path(params["source"]["source_path"])
+    source_path = Path(params["source"]["path"])
 
     if not source_path.is_absolute():
         source_path = project_root / source_path
@@ -75,6 +75,24 @@ def check_local_configuration_and_required_files(
         )
 
     extension = source_path.suffix.lower()
+
+    source_type = params["source"]["type"].lower()
+
+    if source_type not in {"csv", "excel"}:
+        raise ValueError(
+            f"Tipo de fuente no soportado: {source_type}. "
+            "Valores permitidos: csv y excel."
+        )
+
+    if source_type == "csv" and extension != ".csv":
+        raise ValueError(
+            f"El tipo de fuente es csv, pero el archivo tiene extensión {extension}."
+        )
+
+    if source_type == "excel" and extension not in {".xls", ".xlsx"}:
+        raise ValueError(
+            f"El tipo de fuente es excel, pero el archivo tiene extensión {extension}."
+        )
 
     if extension not in SUPPORTED_EXTENSIONS:
         raise ValueError(
@@ -103,12 +121,11 @@ def check_local_configuration_and_required_files(
     print(f"- Formato:  {extension}")
     print()
     print("Parámetros principales:")
-    print(f"- source.source_path:    {params['source']['source_path']}")
-
+    print(f"- source.type:           {params['source']['type']}")
+    print(f"- source.path:           {params['source']['path']}")
     if extension in {".xls", ".xlsx"}:
         print(f"- source.sheet_name:     {sheet_name}")
 
-    print(f"- target.schema:         {params['target']['schema']}")
     print(f"- target.table:          {params['target']['table']}")
     print(f"- target.if_exists:      {params['target']['if_exists']}")
     print(f"- load.include_index:    {params['load']['include_index']}")

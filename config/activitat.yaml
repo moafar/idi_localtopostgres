@@ -2,9 +2,11 @@ flow:
   name: activitat
 
 source:
-  source_path: /home/rom/excel_to_postgresql/data/input/activitat_actual_2006-ene-may__.csv
+  type: csv
+  path: /home/rom/excel_to_postgresql/data/input/activitat_actual_2006-ene-may__.csv
   header_row: 1
-  csv_separator: ";"
+  separator: ";"
+  encoding: utf-8
 
   # Columnas esperadas en el archivo, en su orden exacto.
   column_names:
@@ -56,7 +58,6 @@ source:
     - "UT Gestora corregida"
 
 target:
-  schema: raw
   table: activitat_2026_stage
   if_exists: append
 

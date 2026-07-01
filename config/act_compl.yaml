@@ -2,12 +2,12 @@ flow:
   name: act_compl
 
 source:
-  excel_path: data/input/td.xlsx
+  type: excel
+  path: data/input/td.xlsx
   sheet_name: _activitat_complementaria
   header_row: 2
 
 target:
-  schema: raw
   table: _activitat_complementaria
   if_exists: append
 

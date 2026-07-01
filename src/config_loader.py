@@ -1,10 +1,5 @@
-"""
-src/config_loader.py
-
-Carga la configuración del proyecto:
-- Credenciales de PostgreSQL desde config/db_connection.env
-- Parámetros de carga desde config/params.yaml
-"""
+# src/config_loader.py
+"""Carga las credenciales de PostgreSQL y la configuración YAML de cada flujo."""
 
 from pathlib import Path
 import os
@@ -78,7 +73,6 @@ def load_config(
         "database": os.getenv("POSTGRES_DB"),
         "user": os.getenv("POSTGRES_USER"),
         "password": os.getenv("POSTGRES_PASSWORD"),
-        "schema": os.getenv("POSTGRES_SCHEMA"),
     }
 
     return db_config, params, db_env_path, params_path

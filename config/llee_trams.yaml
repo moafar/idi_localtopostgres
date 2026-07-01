@@ -2,17 +2,19 @@ flow:
   name: llee_trams
 
 source:
-  # Ajustar manualmente.
-  excel_path: /home/rom/excel_to_postgresql/data/input/_Resum LLEE per centre IDI actualitzat a 12-06-2026.xlsx
+  type: excel
 
-  # Ajustar manualmente.
+  # Archivo Excel origen.
+  path: /home/rom/excel_to_postgresql/data/input/_Resum LLEE per centre IDI actualitzat a 12-06-2026.xlsx
+
+  # Nombre exacto de la hoja.
   sheet_name: "Trams demora per Centre i Prova"
 
-  # Los encabezados están en la primera fila del Excel.
+  # Los encabezados están en la primera fila del archivo.
   header_row: 1
 
-  # Columnas esperadas en el archivo, en su orden exacto.
-  # No se incluyen _row_hash ni _excel_row_number porque las crea el pipeline.
+  # Columnas esperadas, en el orden exacto del archivo.
+  # _row_hash y _excel_row_number serán creadas por el pipeline.
   column_names:
     - "any"
     - "mes"
@@ -31,7 +33,6 @@ source:
     - "Mes d'1 any"
 
 target:
-  schema: test
   table: llee_trams
   if_exists: append
 
