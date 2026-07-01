@@ -1,0 +1,45 @@
+flow:
+  name: llee_trams
+
+source:
+  # Ajustar manualmente.
+  excel_path: /home/rom/excel_to_postgresql/data/input/_Resum LLEE per centre IDI actualitzat a 12-06-2026.xlsx
+
+  # Ajustar manualmente.
+  sheet_name: "Trams demora per Centre i Prova"
+
+  # Los encabezados están en la primera fila del Excel.
+  header_row: 1
+
+  # Columnas esperadas en el archivo, en su orden exacto.
+  # No se incluyen _row_hash ni _excel_row_number porque las crea el pipeline.
+  column_names:
+    - "any"
+    - "mes"
+    - "Centre"
+    - "Prioritat"
+    - "Grup de monitorització"
+    - "Total pacients"
+    - "porc_oportunidad"
+    - "0-30 d"
+    - "31-60 d"
+    - "61-90 d"
+    - "91-120 d"
+    - "121-150 d"
+    - "151-180 d"
+    - "181-365 d"
+    - "Mes d'1 any"
+
+target:
+  schema: test
+  table: llee_trams
+  if_exists: append
+
+load:
+  include_index: false
+
+safety:
+  require_confirmation: true
+  block_if_file_already_loaded: true
+  block_if_duplicate_rows_found: true
+  report_duplicate_row_positions: true

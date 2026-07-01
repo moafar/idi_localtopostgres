@@ -1,0 +1,69 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Variables de entorno y credenciales
+.env
+*.env
+config/*connection*.env
+config/*credentials*.env
+config/*secret*.env
+
+# Caché y archivos compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caché de herramientas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datos locales
+data/input/
+data/output/
+data/processed/
+data/raw/
+*.csv
+*.xlsx
+*.xls
+*.parquet
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Configuración de editores
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Distribución y empaquetado
+build/
+dist/
+*.egg-info/
+
+# Claves y certificados
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx

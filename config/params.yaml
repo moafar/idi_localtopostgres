@@ -1,0 +1,42 @@
+source:
+  # Ruta del archivo Excel origen.
+  # Puede ser absoluta o relativa a la raíz del proyecto.
+  excel_path: /home/rom/excel_to_postgresql/data/input/_Resum LLEE per centre IDI actualitzat a 09-06-2026.xlsx
+
+  # Nombre exacto de la hoja dentro del Excel.
+  sheet_name: LLEE per Centre i Prova  # <- Ojo! No puede ser solo un numero
+
+  # Fila donde están los nombres de columnas en Excel.
+  # 1 = primera fila, 2 = segunda fila.
+  # Si el archivo no tiene encabezados, usar null.
+  header_row: null
+
+target:
+  # Schema destino en PostgreSQL.
+  schema: raw
+
+  # Tabla destino en PostgreSQL.
+  table: llee_centreprova
+
+  # Qué hacer si la tabla ya existe:
+  # replace = borrar y recrear
+  # append  = agregar filas
+  # fail    = fallar si existe
+  if_exists: append
+
+load:
+  # Si false, no se carga el índice del DataFrame como columna.
+  include_index: false
+
+safety:
+  # Exige confirmación manual antes de cargar.
+  require_confirmation: true
+
+  # Bloquea si el mismo archivo ya fue cargado antes.
+  block_if_file_already_loaded: true
+
+  # Bloquea si hay filas duplicadas internas o ya existentes en PostgreSQL.
+  block_if_duplicate_rows_found: true # Se usa en false para td_ambulatoris
+
+  # Muestra la posición de las filas duplicadas para revisión.
+  report_duplicate_row_positions: true

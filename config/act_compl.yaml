@@ -1,0 +1,19 @@
+flow:
+  name: act_compl
+
+source:
+  excel_path: data/input/td.xlsx
+  sheet_name: _activitat_complementaria
+  header_row: 2
+
+target:
+  schema: raw
+  table: _activitat_complementaria
+  if_exists: append
+
+load:
+  include_index: false
+
+safety:
+  block_if_file_already_loaded: true
+  block_if_duplicate_rows_found: true

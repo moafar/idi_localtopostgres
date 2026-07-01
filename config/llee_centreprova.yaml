@@ -1,0 +1,62 @@
+# ================================================================
+# Flujo de carga: llee_centreprova
+# ================================================================
+
+flow:
+  # Identificador descriptivo del flujo.
+  name: llee_centreprova
+
+source:
+  # Archivo Excel origen.
+  excel_path: /home/rom/excel_to_postgresql/data/input/_Resum LLEE per centre IDI actualitzat a 12-06-2026.xlsx
+
+  # Nombre exacto de la hoja.
+  # Se mantiene como texto aunque el nombre pudiera parecer numérico.
+  sheet_name: "LLEE per Centre i Prova"
+
+  # El lote contiene únicamente datos y no incluye una fila de encabezados.
+  header_row: null
+
+  # Nombres que se asignarán a las columnas, en el mismo orden del Excel.
+  column_names:
+    - any
+    - mes
+    - Centre
+    - Proves
+    - Prestacions
+    - Pendents de programar
+    - "% pendents programar"
+    - Mes de 90 dies
+    - "% mes 90 dies"
+    - Entrades
+    - Sortides
+    - Diferència Entrades-Sortides
+    - Temps de demora (dies)
+    - Temps d'espera (dies)
+    - TD/TE (%)
+
+target:
+  # Destino PostgreSQL.
+  schema: raw
+  table: llee_centreprova
+
+  # append agrega este lote a la tabla existente.
+  if_exists: append
+
+load:
+  # No cargar el índice de pandas como columna.
+  include_index: false
+
+safety:
+  # Solicitar confirmación manual antes de modificar PostgreSQL.
+  require_confirmation: true
+
+  # Bloquear si este mismo archivo ya fue cargado para este flujo.
+  block_if_file_already_loaded: true
+
+  # Bloquear si existen filas repetidas dentro del archivo
+  # o si alguna fila ya existe en PostgreSQL.
+  block_if_duplicate_rows_found: true
+
+  # Mostrar las posiciones del Excel asociadas a duplicados.
+  report_duplicate_row_positions: true

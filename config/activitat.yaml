@@ -1,0 +1,70 @@
+flow:
+  name: activitat
+
+source:
+  source_path: /home/rom/excel_to_postgresql/data/input/activitat_actual_2006-ene-may__.csv
+  header_row: 1
+  csv_separator: ";"
+
+  # Columnas esperadas en el archivo, en su orden exacto.
+  column_names:
+    - "Any prestació (YYYY)"
+    - "Centre SAP codi (Hospital)"
+    - "Centre SAP desc (Hospital)"
+    - "Data prestació"
+    - "Dia setmana prestació (desc)"
+    - "Hora prestació"
+    - "Institució"
+    - "Interlocutor/Metge sol·licitant codi (ordre)"
+    - "Interlocutor/Metge sol·licitant desc (ordre)"
+    - "Màquina de la prestació codi"
+    - "Màquina de la prestació desc"
+    - "Mes prestació (MM)"
+    - "Metge Radiologia Docum. Allibera codi"
+    - "Metge Radiologia Docum. Allibera desc"
+    - "Nivell 1 codi"
+    - "Nivell 1 desc"
+    - "Pacient (NHC)"
+    - "Prestació nivell 9 codi"
+    - "Prestació nivell 9 desc"
+    - "Servei sol·licitant codi (ordre)"
+    - "Servei sol·licitant desc (ordre)"
+    - "Tipus episodi codi"
+    - "UP sol·licitant codi"
+    - "UP sol·licitant desc"
+    - "UP sol·licitant entitat proveïdora codi"
+    - "UP sol·licitant entitat proveïdora desc"
+    - "UP sol·licitant tipus"
+    - "UT Gestora codi"
+    - "UT Gestora desc"
+    - "UT sol·licitant codi"
+    - "UT sol·licitant desc"
+    - "Número de prestacions"
+    - "Temps entre ordre clínica i data de prestació realitzada (die"
+    - "Temps entre ordre clínica i data de Realitazacio Informe (dies"
+    - "Temps entre ordre clínica i data informe (dies)"
+    - "Temps entre prestació realitzada i data d'informe (dies)"
+    - "Centre Codi"
+    - "Direcció Clínica"
+    - "Institució corregida"
+    - "Màquina descripció"
+    - "Prestació descripció"
+    - "Resum Sol·licitant"
+    - "Torn"
+    - "UP Sol·licitant Corregida"
+    - "UP Sol·licitant Entitat Corregida"
+    - "UT Gestora corregida"
+
+target:
+  schema: raw
+  table: activitat_2026_stage
+  if_exists: append
+
+load:
+  include_index: false
+
+safety:
+  require_confirmation: true
+  block_if_file_already_loaded: true
+  block_if_duplicate_rows_found: true
+  report_duplicate_row_positions: true
